@@ -76,7 +76,7 @@ export default async function BlogPostPage({
     datePublished: post.date,
     author: { "@type": "Organization", name: "年収UPシミュレーター" },
     publisher: { "@type": "Organization", name: "合同会社Nexia" },
-    mainEntityOfPage: `https://nenshu-up-simulator.vercel.app/blog/${post.slug}`,
+    mainEntityOfPage: `https://nenshu.nexia-llc.jp/blog/${post.slug}`,
   };
 
   const breadcrumbLd = {
@@ -87,19 +87,19 @@ export default async function BlogPostPage({
         "@type": "ListItem",
         position: 1,
         name: "TOP",
-        item: "https://nenshu-up-simulator.vercel.app/",
+        item: "https://nenshu.nexia-llc.jp/",
       },
       {
         "@type": "ListItem",
         position: 2,
         name: "転職コラム",
-        item: "https://nenshu-up-simulator.vercel.app/blog",
+        item: "https://nenshu.nexia-llc.jp/blog",
       },
       {
         "@type": "ListItem",
         position: 3,
         name: post.title,
-        item: `https://nenshu-up-simulator.vercel.app/blog/${post.slug}`,
+        item: `https://nenshu.nexia-llc.jp/blog/${post.slug}`,
       },
     ],
   };

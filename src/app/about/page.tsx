@@ -20,7 +20,7 @@ const ROWS: { label: string; value: string }[] = [
   { label: "事業内容", value: "Webサービス・Webサイトの企画・開発・運営" },
   {
     label: "サイトURL",
-    value: "https://nenshu-up-simulator.vercel.app",
+    value: "https://nenshu.nexia-llc.jp",
   },
 ];
 

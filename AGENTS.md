@@ -17,7 +17,7 @@ Next.js 16 (App Router / Turbopack) / TypeScript / Tailwind CSS v4 / canvas-conf
 - lint: `npm run lint`
 
 ## デプロイ
-- 本番: https://nenshu-up-simulator.vercel.app (Vercel、GitHub連携済み。master へ push で自動デプロイ)
+- 本番: https://nenshu.nexia-llc.jp (Vercel、GitHub連携済み。master へ push で自動デプロイ。DNS はエックスサーバーの CNAME。旧 https://nenshu-up-simulator.vercel.app は Vercel の設定で新しいドメインへ転送)
 - リポジトリ: https://github.com/uuki252510/nenshu-up-simulator (Public)
 
 ## 設計ルール
