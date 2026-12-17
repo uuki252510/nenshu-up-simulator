@@ -5,7 +5,9 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import RecommendationCard from "@/components/RecommendationCard";
 import { getAllPosts, getPostBySlug } from "@/lib/blog";
+import { recommendForArticle } from "@/lib/services";
 
 /** キーワード・タイトルの重なりから関連記事を選ぶ */
 function getRelatedPosts(slug: string, count = 3) {
@@ -67,6 +69,7 @@ export default async function BlogPostPage({
   if (!post) notFound();
 
   const related = getRelatedPosts(slug);
+  const services = recommendForArticle(slug);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -210,6 +213,26 @@ export default async function BlogPostPage({
             </ReactMarkdown>
           </div>
         </article>
+
+        <section className="mt-10" aria-label="転職サービス">
+          <h2 className="text-[15px] font-bold text-navy-900">
+            この記事の内容に合う転職サービス
+          </h2>
+          {services.some((service) => service.isAffiliate) && (
+            <p className="mt-1.5 text-xs text-slate-500">
+              ※このセクションには広告（PRリンク）を含みます。
+            </p>
+          )}
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            {services.map((service, index) => (
+              <RecommendationCard
+                key={service.slug}
+                service={service}
+                rank={index + 1}
+              />
+            ))}
+          </div>
+        </section>
 
         <div className="mt-10 rounded-3xl border border-gold-300/60 bg-gold-50 p-6 text-center">
           <p className="font-display text-[10px] tracking-[0.28em] text-gold-600">

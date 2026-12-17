@@ -172,6 +172,26 @@ export const SERVICES: Record<string, RecruitService> = {
   },
 };
 
+/**
+ * コラム記事の下に出す転職サービス(2件)。記事の slug の語で決める。
+ * 先に当てはまったものを使う。どれにも当てはまらなければ既定の組み合わせ。
+ */
+const ARTICLE_RULES: { match: RegExp; slugs: [string, string] }[] = [
+  { match: /kangoshi/, slugs: ["leverwell-kango", "job-medley"] },
+  { match: /yakuzaishi/, slugs: ["pharma-staff", "job-medley"] },
+  { match: /kaigoshoku/, slugs: ["leverwell-kaigo", "job-medley"] },
+  { match: /hoikushi/, slugs: ["job-medley", "yumecari"] },
+  { match: /enjinia|it-mikeiken|puroguramingu/, slugs: ["at-projin", "yumecari"] },
+  { match: /^(40dai|50dai|60dai)/, slugs: ["yumecari", "tenshoku-kaigi"] },
+  { match: /kanrishoku|consul|kinyu|gogakuryoku/, slugs: ["yumecari", "bizreach"] },
+];
+
+export function recommendForArticle(slug: string): RecruitService[] {
+  const rule = ARTICLE_RULES.find((r) => r.match.test(slug));
+  const slugs = rule ? rule.slugs : ["yumecari", "tenshoku-kaigi"];
+  return slugs.map((s) => SERVICES[s]);
+}
+
 export function getServiceBySlug(slug: string): RecruitService | undefined {
   return SERVICES[slug];
 }
