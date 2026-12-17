@@ -131,6 +131,45 @@ export const SERVICES: Record<string, RecruitService> = {
     isAffiliate: false,
     url: "https://job.kiracare.jp/",
   },
+  yumecari: {
+    slug: "yumecari",
+    name: "ユメキャリ転職エージェント",
+    description: "大手企業の人事経験者が転職をサポートする転職エージェント",
+    strengths: [
+      "登録・利用が無料",
+      "中途採用の転職を中心に支援",
+      "書類や面接の準備を相談できる",
+    ],
+    ctaLabel: "無料で転職相談する",
+    isAffiliate: true,
+    url: "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3792991&pid=892778975",
+  },
+  "ageless-agent": {
+    slug: "ageless-agent",
+    name: "エイジレスエージェント",
+    description: "40代以上のIT人材向けの転職エージェント",
+    strengths: [
+      "40〜50代のIT人材の転職支援に特化",
+      "ITコンサル・PM・PMO経験者向けの求人",
+      "ミドル・シニア層の転職を相談できる",
+    ],
+    ctaLabel: "無料でキャリア相談する",
+    isAffiliate: true,
+    url: "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3792991&pid=892778977",
+  },
+  "tenshoku-kaigi": {
+    slug: "tenshoku-kaigi",
+    name: "転職会議",
+    description: "企業の口コミを見ながら求人を探せる転職サイト",
+    strengths: [
+      "社員・元社員の口コミで職場の様子がわかる",
+      "年収や働き方の口コミも見られる",
+      "会員登録は無料",
+    ],
+    ctaLabel: "口コミを見る",
+    isAffiliate: true,
+    url: "https://ck.jp.ap.valuecommerce.com/servlet/referral?sid=3792991&pid=892778978",
+  },
 };
 
 export function getServiceBySlug(slug: string): RecruitService | undefined {
@@ -139,8 +178,10 @@ export function getServiceBySlug(slug: string): RecruitService | undefined {
 
 /**
  * 出し分けルール(優先順):
- * 医療系職種(看護師/薬剤師/介護職) > 現在年収800万円以上 > 働き方を変えたい > IT・Web > デフォルト
+ * 医療系職種(看護師/薬剤師/介護職) > 現在年収800万円以上 > 40代以上のIT・Web > 働き方を変えたい > IT・Web > デフォルト
  */
+const OVER_40 = ["41-50", "51+"];
+
 export function recommendServices(input: SimulatorInput): RecruitService[] {
   const median =
     INCOME_OPTIONS.find((o) => o.value === input.income)?.median ?? 0;
@@ -155,12 +196,15 @@ export function recommendServices(input: SimulatorInput): RecruitService[] {
   } else if (median >= 900) {
     // 800〜1000万円帯以上
     slugs = ["bizreach", "recruit-direct-scout", "at-projin"];
+  } else if (input.industry === "it-web" && OVER_40.includes(input.age)) {
+    // 40代以上のIT人材
+    slugs = ["ageless-agent", "at-projin", "bizreach"];
   } else if (input.reasons.includes("work-style")) {
-    slugs = ["miidas", "rikunabi-next", "bizreach"];
+    slugs = ["yumecari", "tenshoku-kaigi", "miidas"];
   } else if (input.industry === "it-web") {
-    slugs = ["at-projin", "bizreach", "miidas"];
+    slugs = ["at-projin", "yumecari", "bizreach"];
   } else {
-    slugs = ["rikunabi-next", "miidas", "bizreach"];
+    slugs = ["yumecari", "miidas", "tenshoku-kaigi"];
   }
   return slugs.map((s) => SERVICES[s]);
 }
